@@ -5,6 +5,7 @@ REPO_DIR="$HOME/blackcorp-sov-gov-ops-portal"
 STAGING_DIR="$REPO_DIR/evidence_staging"
 JSON_MANIFEST="$REPO_DIR/forensic_manifest.json"
 MD_MANIFEST="$REPO_DIR/forensic_manifest.md"
+VERIFIER="$REPO_DIR/verify_forensic.py"
 
 VERIFY_ONLY=0
 TAG_NAME=""
@@ -15,8 +16,8 @@ usage() {
 Usage: sync_forensic.sh [--verify-only] [--tag <tag_name>] [-m|--message <msg>]
 
 Options:
-  --verify-only       Verify existing manifest SHA-256 checksums and exit without
-                      generating manifests, committing, tagging, or pushing.
+  --verify-only       Run verify_forensic.py against existing manifests and exit
+                      without generating manifests, committing, tagging, or pushing.
   --tag <tag_name>    Create an annotated audit snapshot git tag on the commit
                       (or current HEAD if no new changes) and push the tag.
   -m, --message <msg> Custom commit message.
@@ -63,29 +64,17 @@ while [ "$#" -gt 0 ]; do
   esac
 done
 
-verify_manifest() {
-  if [ ! -f "$JSON_MANIFEST" ]; then
-    echo "No forensic_manifest.json found to verify."
-    return 0
-  fi
-
-  sha256sum -c <(python3 -c '
-import json
-m = json.load(open("forensic_manifest.json"))
-rows = m.get("artifacts") or m.get("files") or []
-for row in rows:
-    h = row.get("sha256") or row.get("hash")
-    p = row.get("path") or row.get("file") or row.get("artifact")
-    if h and p:
-        print(f"{h}  {p}")
-')
-}
-
 cd "$REPO_DIR"
 mkdir -p "$STAGING_DIR"
 
-# 1. Verify existing manifest hashes first
-verify_manifest
+# 1. Verify existing manifests against staged files when manifests exist
+if [ -f "$JSON_MANIFEST" ] || [ -f "$MD_MANIFEST" ]; then
+  if [ -x "$VERIFIER" ]; then
+    "$VERIFIER"
+  else
+    python3 "$VERIFIER"
+  fi
+fi
 
 if [ "$VERIFY_ONLY" -eq 1 ]; then
   echo "Verify-only mode complete; no manifests written or Git operations run."
