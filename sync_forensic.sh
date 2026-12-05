@@ -6,11 +6,69 @@ STAGING_DIR="$REPO_DIR/evidence_staging"
 JSON_MANIFEST="$REPO_DIR/forensic_manifest.json"
 MD_MANIFEST="$REPO_DIR/forensic_manifest.md"
 
-cd "$REPO_DIR"
-mkdir -p "$STAGING_DIR"
+VERIFY_ONLY=0
+TAG_NAME=""
+COMMIT_MSG=""
 
-# 1. Verify existing manifest hashes before updating manifests
-if [ -f "$JSON_MANIFEST" ]; then
+usage() {
+  cat <<'USAGE'
+Usage: sync_forensic.sh [--verify-only] [--tag <tag_name>] [-m|--message <msg>]
+
+Options:
+  --verify-only       Verify existing manifest SHA-256 checksums and exit without
+                      generating manifests, committing, tagging, or pushing.
+  --tag <tag_name>    Create an annotated audit snapshot git tag on the commit
+                      (or current HEAD if no new changes) and push the tag.
+  -m, --message <msg> Custom commit message.
+  -h, --help          Show this help text.
+USAGE
+}
+
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --verify-only)
+      VERIFY_ONLY=1
+      shift
+      ;;
+    --tag)
+      if [ "$#" -lt 2 ] || [ -z "$2" ]; then
+        echo "Error: --tag requires a tag name." >&2
+        exit 1
+      fi
+      TAG_NAME="$2"
+      shift 2
+      ;;
+    -m|--message)
+      if [ "$#" -lt 2 ] || [ -z "$2" ]; then
+        echo "Error: $1 requires a commit message." >&2
+        exit 1
+      fi
+      COMMIT_MSG="$2"
+      shift 2
+      ;;
+    -h|--help)
+      usage
+      exit 0
+      ;;
+    *)
+      if [ -z "$COMMIT_MSG" ]; then
+        COMMIT_MSG="$1"
+        shift
+      else
+        echo "Error: Unexpected argument '$1'." >&2
+        usage >&2
+        exit 1
+      fi
+      ;;
+  esac
+done
+
+verify_manifest() {
+  if [ ! -f "$JSON_MANIFEST" ]; then
+    echo "No forensic_manifest.json found to verify."
+    return 0
+  fi
+
   sha256sum -c <(python3 -c '
 import json
 m = json.load(open("forensic_manifest.json"))
@@ -21,9 +79,20 @@ for row in rows:
     if h and p:
         print(f"{h}  {p}")
 ')
+}
+
+cd "$REPO_DIR"
+mkdir -p "$STAGING_DIR"
+
+# 1. Verify existing manifest hashes first
+verify_manifest
+
+if [ "$VERIFY_ONLY" -eq 1 ]; then
+  echo "Verify-only mode complete; no manifests written or Git operations run."
+  exit 0
 fi
 
-# 2. Hash all files in evidence_staging/ and generate JSON + Markdown manifests
+# 2. Hash all files in evidence_staging/ and write JSON + Markdown manifests
 python3 - <<'PY'
 import datetime
 import hashlib
@@ -101,14 +170,24 @@ tmp_md.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
 os.replace(tmp_md, md_path)
 PY
 
-# 3. Stage, commit if changed, and push over SSH
+# 3. Stage changes, commit if modified, and push branch
 git add -A
+MSG="${COMMIT_MSG:-Forensic Manifest Update: Hashed evidence_staging and refreshed manifests}"
+
 if git diff --cached --quiet; then
-  echo "No repository changes after manifest generation."
+  echo "No repository changes to commit."
   git push origin main
-  exit 0
+else
+  git commit -m "$MSG"
+  git push origin main
 fi
 
-MSG="${1:-Forensic Manifest Update: Hashed evidence_staging and refreshed manifests}"
-git commit -m "$MSG"
-git push origin main
+# 4. Optionally create and push an audit snapshot tag
+if [ -n "$TAG_NAME" ]; then
+  if git rev-parse -q --verify "refs/tags/$TAG_NAME" >/dev/null; then
+    echo "Error: Git tag '$TAG_NAME' already exists locally." >&2
+    exit 1
+  fi
+  git tag -a "$TAG_NAME" -m "Audit Snapshot: $TAG_NAME"
+  git push origin "$TAG_NAME"
+fi
