@@ -1,0 +1,205 @@
+{
+  "snapshot_generated_at_utc": "2026-12-08T21:23:53.014202+00:00",
+  "source_db": {
+    "path": "/data/data/com.termux/files/home/blackcorp-sov-gov-ops-portal/ops_pipeline_v2.db",
+    "sha256": "db81dcb3d303d51bb5611b196c68d267d76eb37f367b13a487d1f43e912c119d"
+  },
+  "sqlite_snapshot": {
+    "path": "/data/data/com.termux/files/home/blackcorp-sov-gov-ops-portal/audit_reports/ops_pipeline_v2_snapshot_2026-12-08T21-23-53Z.db",
+    "sha256": "cef4ab8feb269924f14f56a7582bb26b94230ed4de1e59bd376b5185a89eb208",
+    "readonly_mode": "0444"
+  },
+  "governance_summary": {
+    "table_counts": {
+      "biometric_residency_policies": 1,
+      "module_transfers": 2,
+      "nodes": 1,
+      "organic_endpoints": 1,
+      "provenance_chains": 2,
+      "raw_stream_detections": 1,
+      "residency_audit_events": 3,
+      "ui_depth_windows": 2
+    },
+    "residency_decisions": {
+      "ALLOW": 1,
+      "DENY_OUTSOURCING": 1,
+      "QUARANTINE": 1
+    },
+    "transfer_phases": {
+      "ROLLED_BACK": 1,
+      "SUSTAINING": 1
+    },
+    "max_provenance_monotonic_seq": 2
+  },
+  "tables": {
+    "biometric_residency_policies": [
+      {
+        "policy_id": "pol-bio-local-01",
+        "policy_version": 1,
+        "owner_compartment_id": "comp-local-primary",
+        "default_deny_unlisted_destinations": 1,
+        "active": 1,
+        "effective_at": "2026-12-08T21:07:00Z",
+        "policy_json": "{\"policy_id\": \"pol-bio-local-01\", \"policy_version\": 1, \"owner_compartment_id\": \"comp-local-primary\", \"default_deny_unlisted_destinations\": true, \"effective_at\": \"2026-12-08T21:07:00Z\", \"rules\": [{\"rule_id\": \"rule-eeg-local\", \"asset_kind\": \"RAW_EEG_EMG\", \"required_scope\": \"LOCAL_COMPARTMENT_ONLY\", \"allowed_compartment_ids\": [\"comp-local-primary\"], \"denied_destination_patterns\": [\"external://*\", \"cloud-offload/*\"], \"allow_external_network_egress\": false, \"require_explicit_user_grant\": true}]}"
+      }
+    ],
+    "module_transfers": [
+      {
+        "transfer_id": "xfer-20261208-01",
+        "phase": "SUSTAINING",
+        "snapshot_id": "snap-001",
+        "module_id": "intent-kalman-01",
+        "module_version": "1.4.0",
+        "source_compartment_id": "comp-local-primary",
+        "target_compartment_id": "comp-target-01",
+        "fencing_epoch": 1,
+        "lease_token": "lease-token-1234567890",
+        "sha256_checksum": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        "state_schema_version": "v1",
+        "sustain_window_ms": 1500,
+        "rollback_triggered": 0,
+        "envelope_json": "{\"transfer_id\": \"xfer-20261208-01\", \"phase\": \"SUSTAINING\", \"snapshot\": {\"snapshot_id\": \"snap-001\", \"module_id\": \"intent-kalman-01\", \"module_version\": \"1.4.0\", \"source_compartment_id\": \"comp-local-primary\", \"target_compartment_id\": \"comp-target-01\", \"fencing_epoch\": 1, \"lease_token\": \"lease-token-1234567890\", \"serialized_state_b64\": \"eyJrYWxtYW4iOnRydWV9\", \"state_schema_version\": \"v1\", \"sha256_checksum\": \"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\", \"captured_at\": \"2026-12-08T21:06:00Z\"}, \"sustainment\": {\"liveness_ok\": true, \"state_checksum_verified\": true, \"observed_latency_ms\": 12, \"max_allowed_latency_ms\": 50, \"oscillator_jitter_ms\": 0.3, \"failure_reason\": \"\"}, \"sustain_window_ms\": 1500, \"rollback_triggered\": false, \"updated_at\": \"2026-12-08T21:07:00Z\"}",
+        "updated_at": "2026-12-08T21:07:18.033457+00:00"
+      },
+      {
+        "transfer_id": "xfer-20261208-rb",
+        "phase": "ROLLED_BACK",
+        "snapshot_id": "snap-002",
+        "module_id": "intent-kalman-01",
+        "module_version": "1.4.0",
+        "source_compartment_id": "comp-local-primary",
+        "target_compartment_id": "comp-target-01",
+        "fencing_epoch": 2,
+        "lease_token": "lease-token-1234567890",
+        "sha256_checksum": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+        "state_schema_version": "v1",
+        "sustain_window_ms": 1500,
+        "rollback_triggered": 1,
+        "envelope_json": "{\"transfer_id\": \"xfer-20261208-rb\", \"phase\": \"SUSTAINING\", \"snapshot\": {\"snapshot_id\": \"snap-002\", \"module_id\": \"intent-kalman-01\", \"module_version\": \"1.4.0\", \"source_compartment_id\": \"comp-local-primary\", \"target_compartment_id\": \"comp-target-01\", \"fencing_epoch\": 2, \"lease_token\": \"lease-token-1234567890\", \"serialized_state_b64\": \"eyJrYWxtYW4iOnRydWV9\", \"state_schema_version\": \"v1\", \"sha256_checksum\": \"0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\", \"captured_at\": \"2026-12-08T21:07:30Z\"}, \"sustainment\": {\"liveness_ok\": false, \"state_checksum_verified\": true, \"observed_latency_ms\": 85, \"max_allowed_latency_ms\": 50, \"oscillator_jitter_ms\": 2.1, \"failure_reason\": \"target liveness timeout\"}, \"sustain_window_ms\": 1500, \"rollback_triggered\": false, \"updated_at\": \"2026-12-08T21:07:35Z\"}",
+        "updated_at": "2026-12-08T21:08:12.712984+00:00"
+      }
+    ],
+    "nodes": [
+      {
+        "node_id": "node-oran-01",
+        "label": "Primary O-RAN & Telemetry Node",
+        "role": "edge-relay",
+        "status": "active",
+        "is_active": 1,
+        "rat_mode": "O-RAN",
+        "compartment_id": "comp-local-primary",
+        "created_at": "2026-12-08 21:05:06",
+        "updated_at": "2026-12-08T21:06:15.481356+00:00"
+      }
+    ],
+    "organic_endpoints": [
+      {
+        "endpoint_id": "ep-82eb2f6650",
+        "node_id": "node-oran-01",
+        "endpoint_uri": "ws://127.0.0.1:9001/organic/telemetry",
+        "transport": "ws",
+        "active": 1,
+        "metadata_json": "{\"source\": \"organic-mesh\"}",
+        "attached_at": "2026-12-08T21:06:15.525840+00:00"
+      }
+    ],
+    "provenance_chains": [
+      {
+        "trace_id": "trace-20261208-01",
+        "origin_master_id": "master-root-01",
+        "origin_compartment_id": "comp-local-primary",
+        "fencing_epoch": 1,
+        "monotonic_seq": 1,
+        "chain_root_digest": "root-digest-sha256",
+        "hop_count": 1,
+        "verified": 1,
+        "chain_json": "{\"trace_id\": \"trace-20261208-01\", \"origin_master_id\": \"master-root-01\", \"origin_compartment_id\": \"comp-local-primary\", \"fencing_epoch\": 1, \"monotonic_seq\": 1, \"chain_root_digest\": \"root-digest-sha256\", \"hops\": [{\"hop_index\": 0, \"actor_id\": \"zenith-01\", \"role\": \"ZENITH_AXIS\", \"compartment_id\": \"comp-local-primary\", \"epoch\": 1, \"action_scope\": \"directive.emit\", \"parent_hop_digest\": \"\", \"signature_alg\": \"Ed25519\", \"signature_b64\": \"c2lnbmF0dXJl\", \"issued_at\": \"2026-12-08T21:07:00Z\"}]}",
+        "recorded_at": "2026-12-08T21:07:18.126519+00:00"
+      },
+      {
+        "trace_id": "trace-20261208-03",
+        "origin_master_id": "master-root-01",
+        "origin_compartment_id": "comp-local-primary",
+        "fencing_epoch": 1,
+        "monotonic_seq": 2,
+        "chain_root_digest": "root-digest-sha256-seq2",
+        "hop_count": 1,
+        "verified": 1,
+        "chain_json": "{\"trace_id\": \"trace-20261208-03\", \"origin_master_id\": \"master-root-01\", \"origin_compartment_id\": \"comp-local-primary\", \"fencing_epoch\": 1, \"monotonic_seq\": 2, \"chain_root_digest\": \"root-digest-sha256-seq2\", \"hops\": [{\"hop_index\": 0, \"actor_id\": \"zenith-01\", \"role\": \"ZENITH_AXIS\", \"compartment_id\": \"comp-local-primary\", \"epoch\": 1, \"action_scope\": \"directive.emit\", \"parent_hop_digest\": \"root-digest-sha256-seq1\", \"signature_alg\": \"Ed25519\", \"signature_b64\": \"c2lnbmF0dXJlMg==\", \"issued_at\": \"2026-12-08T21:21:00Z\"}]}",
+        "recorded_at": "2026-12-08T21:20:24.922857+00:00"
+      }
+    ],
+    "raw_stream_detections": [
+      {
+        "detection_id": "det-96fc227853",
+        "node_id": "node-oran-01",
+        "source_uri": "iface://eth0/oran-fh-iq",
+        "stream_protocol": "raw-iq",
+        "rat_layer": "O-RAN-7.2x",
+        "confidence": 0.98,
+        "active": 1,
+        "detected_at": "2026-12-08T21:06:15.560910+00:00"
+      }
+    ],
+    "residency_audit_events": [
+      {
+        "event_id": "res-0b75777610",
+        "policy_id": "pol-bio-local-01",
+        "rule_id": "rule-eeg-local",
+        "asset_kind": "RAW_EEG_EMG",
+        "source_compartment_id": "comp-local-primary",
+        "destination_target": "external://cloud-bucket",
+        "decision": "DENY_OUTSOURCING",
+        "denial_reason": "Destination 'external://cloud-bucket' matches denied pattern in rule 'rule-eeg-local'.",
+        "provenance_trace_id": "trace-20261208-01",
+        "evaluated_at": "2026-12-08T21:07:18.223796+00:00"
+      },
+      {
+        "event_id": "res-c55619688f",
+        "policy_id": "pol-bio-local-01",
+        "rule_id": "rule-eeg-local",
+        "asset_kind": "RAW_EEG_EMG",
+        "source_compartment_id": "comp-local-primary",
+        "destination_target": "comp-local-primary",
+        "decision": "QUARANTINE",
+        "denial_reason": "Missing explicit user grant for asset_kind=RAW_EEG_EMG; quarantined.",
+        "provenance_trace_id": "trace-20261208-01",
+        "evaluated_at": "2026-12-08T21:08:12.803615+00:00"
+      },
+      {
+        "event_id": "res-0a246876a8",
+        "policy_id": "pol-bio-local-01",
+        "rule_id": "rule-eeg-local",
+        "asset_kind": "RAW_EEG_EMG",
+        "source_compartment_id": "comp-local-primary",
+        "destination_target": "comp-local-primary",
+        "decision": "ALLOW",
+        "denial_reason": "",
+        "provenance_trace_id": "trace-20261208-01",
+        "evaluated_at": "2026-12-08T21:19:02.257802+00:00"
+      }
+    ],
+    "ui_depth_windows": [
+      {
+        "window_id": "win-default-01",
+        "node_id": "node-oran-01",
+        "base_depth": 1,
+        "multiplier_fold": 2,
+        "computed_depth": 2,
+        "auto_discovered": 1,
+        "active": 0,
+        "discovered_at": "2026-12-08 21:05:06"
+      },
+      {
+        "window_id": "win-b5d7bde5cd",
+        "node_id": "node-oran-01",
+        "base_depth": 2,
+        "multiplier_fold": 6,
+        "computed_depth": 12,
+        "auto_discovered": 1,
+        "active": 1,
+        "discovered_at": "2026-12-08T21:06:15.593976+00:00"
+      }
+    ]
+  }
+}
