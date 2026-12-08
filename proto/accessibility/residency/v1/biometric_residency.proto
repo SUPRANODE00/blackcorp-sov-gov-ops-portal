@@ -1,0 +1,60 @@
+syntax = "proto3";
+package accessibility.residency.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/org/accessibility/residency/v1;residencyv1";
+
+enum ResidencyScope {
+  RESIDENCY_SCOPE_UNSPECIFIED = 0;
+  RESIDENCY_SCOPE_LOCAL_COMPARTMENT_ONLY = 1;
+  RESIDENCY_SCOPE_LOCAL_DEVICE_TRUSTED = 2;
+  RESIDENCY_SCOPE_AGGREGATED_OPT_IN = 3;
+}
+
+enum BiometricAssetKind {
+  BIOMETRIC_ASSET_KIND_UNSPECIFIED = 0;
+  BIOMETRIC_ASSET_KIND_RAW_EEG_EMG = 1;
+  BIOMETRIC_ASSET_KIND_GAZE_COORDINATES = 2;
+  BIOMETRIC_ASSET_KIND_VOCAL_BREATH_AUDIO = 3;
+  BIOMETRIC_ASSET_KIND_CALIBRATION_PROFILE = 4;
+}
+
+enum PolicyDecision {
+  POLICY_DECISION_UNSPECIFIED = 0;
+  POLICY_DECISION_ALLOW = 1;
+  POLICY_DECISION_DENY_OUTSOURCING = 2;
+  POLICY_DECISION_QUARANTINE = 3;
+}
+
+message BiometricResidencyRule {
+  string rule_id = 1;
+  BiometricAssetKind asset_kind = 2;
+  ResidencyScope required_scope = 3;
+  repeated string allowed_compartment_ids = 4;
+  repeated string denied_destination_patterns = 5;
+  bool allow_external_network_egress = 6;
+  bool require_explicit_user_grant = 7;
+}
+
+message BiometricResidencyPolicy {
+  string policy_id = 1;
+  uint64 policy_version = 2;
+  string owner_compartment_id = 3;
+  bool default_deny_unlisted_destinations = 4;
+  repeated BiometricResidencyRule rules = 5;
+  google.protobuf.Timestamp effective_at = 6;
+}
+
+message ResidencyEnforcementAuditEvent {
+  string event_id = 1;
+  string policy_id = 2;
+  string rule_id = 3;
+  BiometricAssetKind asset_kind = 4;
+  string source_compartment_id = 5;
+  string destination_target = 6;
+  PolicyDecision decision = 7;
+  string denial_reason = 8;
+  string provenance_trace_id = 9;
+  google.protobuf.Timestamp evaluated_at = 10;
+}

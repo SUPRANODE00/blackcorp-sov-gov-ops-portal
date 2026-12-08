@@ -1,0 +1,37 @@
+syntax = "proto3";
+package accessibility.provenance.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/org/accessibility/provenance/v1;provenancev1";
+
+enum AuthorityRole {
+  AUTHORITY_ROLE_UNSPECIFIED = 0;
+  AUTHORITY_ROLE_ZENITH_AXIS = 1;
+  AUTHORITY_ROLE_MASTER = 2;
+  AUTHORITY_ROLE_COMPARTMENT_CONTROLLER = 3;
+  AUTHORITY_ROLE_INTRINSIC_REGULATOR = 4;
+}
+
+message ProvenanceHop {
+  uint32 hop_index = 1;
+  string actor_id = 2;
+  AuthorityRole role = 3;
+  string compartment_id = 4;
+  uint64 epoch = 5;
+  string action_scope = 6;
+  string parent_hop_digest = 7;
+  string signature_alg = 8;
+  bytes signature = 9;
+  google.protobuf.Timestamp issued_at = 10;
+}
+
+message ProvenanceChain {
+  string trace_id = 1;
+  string origin_master_id = 2;
+  string origin_compartment_id = 3;
+  uint64 fencing_epoch = 4;
+  uint64 monotonic_seq = 5;
+  repeated ProvenanceHop hops = 6;
+  string chain_root_digest = 7;
+}

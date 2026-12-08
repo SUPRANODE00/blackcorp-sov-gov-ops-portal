@@ -1,0 +1,50 @@
+syntax = "proto3";
+package accessibility.control.v1;
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/duration.proto";
+
+option go_package = "github.com/org/accessibility/control/v1;controlv1";
+
+enum TransferPhase {
+  TRANSFER_PHASE_UNSPECIFIED = 0;
+  TRANSFER_PHASE_QUIESCING = 1;
+  TRANSFER_PHASE_SNAPSHOT_READY = 2;
+  TRANSFER_PHASE_HANDOFF_COMMITTED = 3;
+  TRANSFER_PHASE_SUSTAINING = 4;
+  TRANSFER_PHASE_COMPLETED = 5;
+  TRANSFER_PHASE_ROLLED_BACK = 6;
+}
+
+message ModuleStateSnapshot {
+  string snapshot_id = 1;
+  string module_id = 2;
+  string module_version = 3;
+  string source_compartment_id = 4;
+  string target_compartment_id = 5;
+  uint64 fencing_epoch = 6;
+  string lease_token = 7;
+  bytes serialized_module_state = 8;
+  string state_schema_version = 9;
+  string sha256_checksum = 10;
+  google.protobuf.Timestamp captured_at = 11;
+}
+
+message SustainmentCheck {
+  bool liveness_ok = 1;
+  bool state_checksum_verified = 2;
+  uint32 observed_latency_ms = 3;
+  uint32 max_allowed_latency_ms = 4;
+  double oscillator_jitter_ms = 5;
+  string failure_reason = 6;
+}
+
+message ModuleTransferEnvelope {
+  string transfer_id = 1;
+  TransferPhase phase = 2;
+  ModuleStateSnapshot snapshot = 3;
+  SustainmentCheck sustainment = 4;
+  google.protobuf.Duration sustain_window = 5;
+  bool rollback_triggered = 6;
+  google.protobuf.Timestamp updated_at = 7;
+}
