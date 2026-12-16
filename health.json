@@ -1,0 +1,45 @@
+{
+ "attribution": "Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT",
+ "database": {
+  "location": "Termux ~/blackcorp-sov-gov-ops-portal",
+  "name": "ops_pipeline_v2.db",
+  "state": "CACHED",
+  "tables": [
+   "biometric_residency_policies",
+   "houston_spatial_barriers",
+   "module_transfers",
+   "nodes",
+   "organic_endpoints",
+   "provenance_chains",
+   "raw_stream_detections",
+   "residency_audit_events",
+   "ui_depth_windows"
+  ]
+ },
+ "external_actions_enabled": false,
+ "ingest_endpoint": {
+  "deployed": false,
+  "last_observed": "2026-12-16 HTTP 404 No input file specified. (sent=0 failed=2)",
+  "state": "UNAVAILABLE",
+  "url": "https://houstonsataniccouncil.com/api/provenance_ingest.php"
+ },
+ "observed_at": "2026-12-16",
+ "provenance_chains": {
+  "forwarded_locally_marked": 1,
+  "pending": 2,
+  "pending_trace_ids": [
+   "trace-20261208-03",
+   "tr-inv-vtwin-001"
+  ],
+  "total": 3
+ },
+ "service": "blackcorp-sov-gov-ops-portal",
+ "signatures": "PLACEHOLDER - sample signature_b64 is not verified crypto",
+ "status": "static-portal",
+ "repository": {
+  "name": "SUPRANODE00/blackcorp-sov-gov-ops-portal",
+  "fork_of": "commoncrossings/blackcorp-sov-gov-ops-portal",
+  "integration": "portal/forwarder pack added without overwriting pipeline_api_v2.py, schema_v2.sql, forensic_manifest*, verify_forensic.py, sync_forensic.sh",
+  "committed_database_flag": "ops_pipeline_v2.db (77KB) already committed in public repo - flagged for Erik review, not deleted"
+ }
+}

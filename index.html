@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLACKCORP SOV-GOV OPS PORTAL — Provenance Pipeline · D3M13N 𖤐 CAPSULECRAFT</title>
+<meta name="description" content="Local-first provenance-chain pipeline status: Termux SQLite ops_pipeline_v2.db, JSON export, dry-run forwarder, IONOS ingest endpoint (not yet deployed). Erik Ivan Rivera, DBA D3M13N CAPSULECRAFT.">
+<style>
+:root{--bg:#070510;--panel:#100b24;--panel2:#171033;--ink:#e8e4ff;--mut:#9a8fc7;--cyan:#22d3ee;--vio:#a78bfa;--pink:#f472b6;--grn:#34d399;--amb:#fbbf24;--red:#f87171;--line:#2b1f57}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--cyan)}code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.wrap{max-width:1040px;margin:0 auto;padding:24px 16px 48px}
+header{border:1px solid var(--line);background:linear-gradient(135deg,var(--panel2),var(--panel));border-radius:14px;padding:22px}
+h1{margin:0 0 4px;font-size:24px;letter-spacing:.04em}h2{font-size:17px;margin:28px 0 10px;color:var(--vio);letter-spacing:.05em}
+.sub{color:var(--mut)}.attr{color:var(--cyan);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card b{display:block;font-size:22px}.card span{color:var(--mut);font-size:13px}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.06em;border:1px solid}
+.t-cached{color:var(--cyan);border-color:var(--cyan)}.t-pend{color:var(--amb);border-color:var(--amb)}
+.t-fwd{color:var(--grn);border-color:var(--grn)}.t-unavail{color:var(--red);border-color:var(--red)}
+.t-sim{color:var(--pink);border-color:var(--pink)}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);font-size:13.5px;vertical-align:top}
+th{color:var(--vio);background:var(--panel2)}tr:last-child td{border-bottom:0}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.step{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px}
+.arrow{color:var(--cyan);font-weight:700}
+pre{background:#0a0620;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;font-size:13px}
+.cmd{position:relative}.copy{position:absolute;top:8px;right:8px;background:var(--panel2);color:var(--cyan);border:1px solid var(--line);border-radius:8px;padding:4px 10px;cursor:pointer;font-size:12px}
+.filters button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:5px 14px;cursor:pointer;margin-right:6px}
+.filters button.on{border-color:var(--cyan);color:var(--cyan)}
+.note{border-left:3px solid var(--amb);background:var(--panel);padding:10px 14px;border-radius:0 10px 10px 0;color:var(--mut)}
+footer{margin-top:36px;color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+ul.tables{columns:2;column-gap:28px;margin:0;padding-left:18px}ul.tables li{break-inside:avoid;padding:2px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>BLACKCORP SOV-GOV OPS PORTAL</h1>
+  <div class="sub">Provenance pipeline · Termux SQLite → JSON export → HTTPS ingest → IONOS MariaDB</div>
+  <div class="attr">Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT</div>
+  <div class="grid">
+    <div class="card"><b>3</b><span>provenance chains total <span class="tag t-cached">CACHED 2026-12-16</span></span></div>
+    <div class="card"><b>1</b><span>marked forwarded locally (2026-12-16T16:17:45Z)</span></div>
+    <div class="card"><b>2</b><span>pending: trace-20261208-03 · tr-inv-vtwin-001</span></div>
+    <div class="card"><b>404</b><span>ingest endpoint <span class="tag t-unavail">UNAVAILABLE — NOT DEPLOYED</span></span></div>
+  </div>
+</header>
+
+<h2>Architecture</h2>
+<div class="flow">
+  <div class="step"><b>Termux</b><br><code>~/blackcorp-sov-gov-ops-portal</code><br>SQLite <code>ops_pipeline_v2.db</code> <span class="tag t-cached">CACHED</span></div>
+  <div class="arrow">→</div>
+  <div class="step"><b>Export</b><br><code>export-unforwarded</code><br><code>unforwarded_provenance_chains.json</code></div>
+  <div class="arrow">→</div>
+  <div class="step"><b>Forwarder</b><br>dry-run by default<br><code>--execute</code> = human approval</div>
+  <div class="arrow">→</div>
+  <div class="step"><b>IONOS ingest</b><br><code>api/provenance_ingest.php</code><br>PHP + MariaDB <span class="tag t-unavail">NOT DEPLOYED</span></div>
+</div>
+<p class="note">Endpoint ground truth (2026-12-16): POSTs to
+<code>https://houstonsataniccouncil.com/api/provenance_ingest.php</code> returned
+HTTP 404 <code>No input file specified.</code> for both pending traces (sent=0, failed=2).
+Deploying the endpoint on IONOS is Erik's own step — see
+<a href="https://github.com/SUPRANODE00/blackcorp-sov-gov-ops-portal/blob/main/ionos/README-DEPLOY.md">ionos/README-DEPLOY.md</a>.
+<code>external_actions_enabled=false</code> by default; a chain is marked forwarded
+only after an HTTP 2xx response.</p>
+
+<h2>Provenance chains</h2>
+<div class="filters" role="group" aria-label="Filter chains">
+  <button data-f="all" class="on">All</button>
+  <button data-f="FORWARDED">Forwarded</button>
+  <button data-f="PENDING">Pending</button>
+</div>
+<table id="chains">
+  <thead><tr><th>trace_id</th><th>origin</th><th>epoch / seq</th><th>recorded_at</th><th>state</th></tr></thead>
+  <tbody>
+    <tr data-state="FORWARDED"><td><code>trace-20261208-01</code></td><td>master-root-01 · comp-local-primary</td><td>1 / 1</td><td>2026-12-08T21:07:18Z</td><td><span class="tag t-fwd">FORWARDED</span><br><span class="sub">locally marked 2026-12-16T16:17:45Z; no remote receipt claimed</span></td></tr>
+    <tr data-state="PENDING"><td><code>trace-20261208-03</code></td><td>master-root-01 · comp-local-primary</td><td>1 / 2</td><td>2026-12-08T21:20:24Z</td><td><span class="tag t-pend">PENDING</span><br><span class="sub">404 on 2026-12-16, stays unforwarded</span></td></tr>
+    <tr data-state="PENDING"><td><code>tr-inv-vtwin-001</code></td><td>master-01 · comp-local-primary</td><td>1 / 5</td><td>2026-12-16T15:01:36Z</td><td><span class="tag t-pend">PENDING</span><br><span class="sub">404 on 2026-12-16, stays unforwarded</span></td></tr>
+  </tbody>
+</table>
+<p class="note">Sample hop: <code>zenith-01 · ZENITH_AXIS · directive.emit</code>,
+<code>signature_alg=Ed25519</code>, <code>signature_b64=c2lnbmF0dXJl</code>
+<span class="tag t-sim">PLACEHOLDER SIGNATURE</span> — it decodes to the word
+"signature" and is <b>not</b> verified cryptography.</p>
+
+<h2>Database tables <span class="tag t-cached">CACHED</span></h2>
+<div class="card"><ul class="tables">
+  <li><code>biometric_residency_policies</code></li>
+  <li><code>houston_spatial_barriers</code></li>
+  <li><code>module_transfers</code></li>
+  <li><code>nodes</code></li>
+  <li><code>organic_endpoints</code></li>
+  <li><code>provenance_chains</code></li>
+  <li><code>raw_stream_detections</code></li>
+  <li><code>residency_audit_events</code></li>
+  <li><code>ui_depth_windows</code></li>
+</ul></div>
+
+<h2><code>provenance_chains</code> schema</h2>
+<table>
+  <thead><tr><th>#</th><th>column</th><th>type</th><th>notes</th></tr></thead>
+  <tbody id="schema"></tbody>
+</table>
+
+<h2>Termux commands</h2>
+<div class="cmd"><button class="copy" data-copy="cmd1">Copy</button>
+<pre id="cmd1">cd ~/blackcorp-sov-gov-ops-portal
+python3 src/provenance_forwarder.py status
+python3 src/provenance_forwarder.py export-unforwarded
+python3 src/provenance_forwarder.py forward            # dry-run, sends nothing</pre></div>
+<div class="cmd"><button class="copy" data-copy="cmd2">Copy</button>
+<pre id="cmd2"># Only after deploying ionos/ on IONOS and setting the token in Termux only
+# (never paste the token value into chat or git):
+export YGG_MCP_TOKEN='...'   # set locally in Termux
+python3 src/provenance_forwarder.py forward --execute</pre></div>
+
+<h2>Existing repository components</h2>
+<div class="card">
+  This portal integrates with the existing
+  <code>SUPRANODE00/blackcorp-sov-gov-ops-portal</code> repository (public fork of
+  <code>commoncrossings/blackcorp-sov-gov-ops-portal</code>) without overwriting it:
+  <code>pipeline_api_v2.py</code> / <code>pipeline_api_stdlib.py</code> (pipeline API),
+  <code>schema_v2.sql</code> (schema), <code>forensic_manifest.json</code> / <code>.md</code>,
+  <code>verify_forensic.py</code>, <code>sync_forensic.sh</code> (forensic tooling),
+  <code>evidence_staging/</code>, <code>proto/</code>.
+  <p class="note">⚠️ For Erik's review: <code>ops_pipeline_v2.db</code> (77 KB) is already
+  committed in the public repository. This pack does not delete or modify it; whether it
+  stays public is Erik's decision.</p>
+</div>
+
+<footer>
+  <b>Community &amp; sponsors:</b> contributions welcome via
+  <a href="https://github.com/SUPRANODE00/blackcorp-sov-gov-ops-portal">the repository</a>
+  (see CONTRIBUTING.md). Sponsors: see SPONSOR.md and open a sponsor-inquiry
+  issue — no payment links or amounts are published until Erik sets them.<br>
+  MIT © 2026 Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT · Static status page —
+  states are CACHED from Erik's 2026-12-16 Termux session, not a live feed.
+</footer>
+</div>
+<script>
+"use strict";
+var SCHEMA = [
+  ["trace_id","TEXT","PRIMARY KEY"],
+  ["origin_master_id","TEXT","NOT NULL"],
+  ["origin_compartment_id","TEXT","NOT NULL"],
+  ["fencing_epoch","INTEGER","NOT NULL"],
+  ["monotonic_seq","INTEGER","NOT NULL"],
+  ["chain_root_digest","TEXT","NOT NULL DEFAULT ''"],
+  ["hop_count","INTEGER","NOT NULL DEFAULT 0"],
+  ["verified","INTEGER","NOT NULL DEFAULT 1 (bookkeeping flag; placeholder signatures are not verified crypto)"],
+  ["chain_json","TEXT","NOT NULL"],
+  ["recorded_at","TEXT","NOT NULL"],
+  ["forwarded_at","TEXT","NULL until HTTP 2xx receipt"]
+];
+document.getElementById("schema").innerHTML = SCHEMA.map(function (c, i) {
+  return "<tr><td>" + i + "</td><td><code>" + c[0] + "</code></td><td>" + c[1] +
+         "</td><td>" + c[2] + "</td></tr>";
+}).join("");
+
+document.querySelectorAll(".filters button").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    document.querySelectorAll(".filters button").forEach(function (b) {
+      b.classList.toggle("on", b === btn);
+    });
+    var f = btn.getAttribute("data-f");
+    document.querySelectorAll("#chains tbody tr").forEach(function (row) {
+      row.style.display =
+        (f === "all" || row.getAttribute("data-state") === f) ? "" : "none";
+    });
+  });
+});
+
+document.querySelectorAll(".copy").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var text = document.getElementById(btn.getAttribute("data-copy")).textContent;
+    function done() { btn.textContent = "Copied"; setTimeout(function () {
+      btn.textContent = "Copy"; }, 1500); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, done);
+    } else {
+      var ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta);
+      ta.select(); try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta); done();
+    }
+  });
+});
+</script>
+</body>
+</html>

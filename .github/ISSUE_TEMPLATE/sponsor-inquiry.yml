@@ -1,0 +1,24 @@
+name: Sponsor inquiry
+description: Support D3M13N 𖤐 CAPSULECRAFT development and be recognized
+title: "[Sponsor] "
+labels: ["sponsor"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for supporting Erik Ivan Rivera, DBA D3M13N 𖤐 CAPSULECRAFT.
+        No payment links or amounts are published in this repo — Erik will
+        reply with exact terms. Never post payment details or secrets here.
+  - type: input
+    id: name
+    attributes:
+      label: Name / organization (as you'd like to be credited, with consent)
+    validations:
+      required: true
+  - type: textarea
+    id: interest
+    attributes:
+      label: What would you like to support?
+      placeholder: e.g. provenance pipeline deployment, training academies, Omni-Lens
+    validations:
+      required: true
