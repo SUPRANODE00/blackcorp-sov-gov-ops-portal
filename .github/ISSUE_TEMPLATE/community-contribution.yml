@@ -1,0 +1,18 @@
+name: Community contribution
+description: Propose a fix, module, or improvement
+title: "[Community] "
+labels: ["community"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Rules: no secrets/tokens/identifiers; honest LIVE/CACHED/SIMULATED
+        labels; dry-run by default for anything that sends data; tests use
+        a local stub, never a real endpoint. See CONTRIBUTING.md.
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      placeholder: What, why, and how it keeps the honest-labelling posture
+    validations:
+      required: true

@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it as below."
+title: "BLACKCORP SOV-GOV OPS PORTAL — Provenance Pipeline"
+type: software
+authors:
+  - family-names: "Rivera"
+    given-names: "Erik Ivan"
+    affiliation: "DBA D3M13N CAPSULECRAFT; Full Sail University student"
+    email: "EIRivera@student.fullsail.edu"
+version: 0.1.0
+date-released: 2026-12-16
+license: MIT
+repository-code: "https://github.com/SUPRANODE00/blackcorp-sov-gov-ops-portal"
+abstract: "Local-first provenance-chain pipeline: Termux SQLite ops_pipeline_v2.db, JSON export, dry-run-by-default HTTPS forwarder, and a deploy-ready IONOS PHP/MariaDB ingest endpoint (not yet deployed; 404 as of 2026-12-16)."
+keywords: [provenance, termux, sqlite, capsulecraft, d3m13n, pipeline]
