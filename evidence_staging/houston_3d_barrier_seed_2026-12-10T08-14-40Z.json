@@ -1,0 +1,17 @@
+{
+  "-spatial_zone_houston": "edgebrook-houston-tx",
+  "-node_id": "node-oran-01",
+  "-compartment_id": "comp-local-primary",
+  "-building_id": "bldg-hou-edgebrook-01",
+  "-building_coords_xyz": [29.6290, -95.2410, 18.5],
+  "-vendor_reserve_id": "vr-houston-south-01",
+  "-tx_barrier_mode": "REACTIVE_TX_RECEPTIVE_BARRIER",
+  "-barrier_role": "RECEPTIVE_BARRIER",
+  "-fencing_epoch": 1,
+  "-monotonic_seq": 3,
+  "-portal_domain": "blackcorp.me",
+  "-creator_handle": "SUPRANODE00",
+  "-dba_entity": "D3M13N 𖤐 CAPSULECRAFT",
+  "-generated_at_utc": "2026-12-10T08-14-40Z",
+  "-seed_sha256": "6ab068d6e11e606a94b235e8e5e63ffb5866ca279d36ccab4b121dbcb1349016"
+}

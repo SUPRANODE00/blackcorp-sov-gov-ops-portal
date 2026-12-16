@@ -1,0 +1,20 @@
+{
+  "-seed_sha256": "fdad02b8738c00758ad798ce3b1fcf2fc3a009b36a2ab84461bd76906bb67bc3",
+  "-uri_ref": "capsule+sha256://fdad02b8738c00758ad798ce3b1fcf2fc3a009b36a2ab84461bd76906bb67bc3?zone=edgebrook-houston-tx&node=node-oran-01",
+  "telemetry": {
+    "-spatial_zone_houston": "edgebrook-houston-tx",
+    "-node_id": "node-oran-01",
+    "-compartment_id": "comp-local-primary",
+    "-augment_scope": [
+      "3d-building-locations",
+      "vendor-reserve-zones",
+      "promoted-sites"
+    ],
+    "-rf_barrier_mode": [
+      "reactive-transmitter",
+      "receptive-barrier"
+    ],
+    "-portal_domain": "blackcorp.me",
+    "-generated_at_utc": "2026-12-10T08:04:46.213261+00:00"
+  }
+}
