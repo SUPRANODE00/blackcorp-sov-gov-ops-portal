@@ -1,0 +1,20 @@
+name: RF Auto-Tailor (SIMULATED)
+on: [push, pull_request, workflow_dispatch]
+permissions: { contents: read }
+jobs:
+  tailor:
+    runs-on: ubuntu-latest
+    env:
+      DATA_STATE: SIMULATED
+      EXTERNAL_ACTIONS_ENABLED: "false"
+      RF_BAND: ${{ vars.RF_BAND }}
+      RF_FREQUENCY_MHZ: ${{ vars.RF_FREQUENCY_MHZ }}
+      RF_RSRP_DBM: ${{ vars.RF_RSRP_DBM }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: RF embedded auto-tailor
+        run: python3 scripts/rf_embedded_tailor.py
+      - uses: actions/upload-artifact@v4
+        with: { name: rf-tailored-manifest, path: rf-tailored-manifest.json }

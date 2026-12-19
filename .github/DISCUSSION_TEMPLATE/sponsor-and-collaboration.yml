@@ -1,0 +1,6 @@
+title: "Sponsor & Collaboration"
+description: "Sponsor inquiries and collaboration proposals for D3M13N CAPSULECRAFT by Erik Ivan Rivera. Simulated/demo material is labelled as such; external_actions_enabled=false."
+body:
+  - type: textarea
+    attributes: { label: "Proposal", description: "What are you proposing, and what recognition do you request? Named recognition only with written confirmation." }
+    validations: { required: true }

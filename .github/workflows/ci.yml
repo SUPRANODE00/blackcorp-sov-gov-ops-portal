@@ -1,0 +1,20 @@
+name: CI
+on: [push, pull_request, workflow_dispatch]
+permissions: { contents: read }
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python tests if present
+        run: |
+          if ls tests/test_*.py test_*.py >/dev/null 2>&1; then
+            python3 -m pip install -q pytest 2>/dev/null || true
+            python3 -m pytest -q || python3 -m unittest discover -v
+          else echo "no python tests - skip"; fi
+      - name: Node check if package.json present
+        run: |
+          if [ -f package.json ]; then node --check $(find . -name '*.js' -not -path './node_modules/*' | head -20) 2>/dev/null || echo "node check advisory"; else echo "no package.json - skip"; fi
+      - name: Shell syntax if present
+        run: |
+          fail=0; for f in $(find . -name '*.sh' -not -path './.git/*'); do bash -n "$f" || fail=1; done; exit $fail

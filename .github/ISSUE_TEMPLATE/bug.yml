@@ -1,0 +1,9 @@
+name: Bug report
+description: Report a defect. Simulated/demo material is labelled as such.
+labels: [bug]
+body:
+  - type: textarea
+    attributes: { label: "What happened", description: "Steps, expected vs actual, repo version/commit." }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: "Environment", description: "Browser/device/OS. No personal identifiers, coordinates, or credentials." }
